@@ -11,9 +11,18 @@
 // TODO: Write a function that calculates the price of an order of apples given
 // the quantity bought.
 // fn calculate_price_of_apples(???) -> ??? { ??? }
+//
+fn calculate_price_of_apples(count: u8) -> u8 {
+  if count <= 40 {
+    count * 2
+  } else {
+    count
+  }
+}
 
 fn main() {
     // You can optionally experiment here.
+    print!("calculate price of 35 apples = {}", calculate_price_of_apples(35));
 }
 
 // Don't change the tests!

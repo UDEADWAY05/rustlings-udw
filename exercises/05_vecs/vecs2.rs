@@ -4,6 +4,7 @@ fn vec_loop(input: &[i32]) -> Vec<i32> {
     for element in input {
         // TODO: Multiply each element in the `input` slice by 2 and push it to
         // the `output` vector.
+        output.push(*element * 2);
     }
 
     output
@@ -16,6 +17,10 @@ fn vec_map_example(input: &[i32]) -> Vec<i32> {
     input.iter().map(|element| element + 1).collect()
 }
 
+fn multiply_element (x: &i32) -> i32 {
+  x * 2
+}
+
 fn vec_map(input: &[i32]) -> Vec<i32> {
     // TODO: Here, we also want to multiply each element in the `input` slice
     // by 2, but with iterator mapping instead of manually pushing into an empty
@@ -23,14 +28,49 @@ fn vec_map(input: &[i32]) -> Vec<i32> {
     // See the example in the function `vec_map_example` above.
     input
         .iter()
-        .map(|element| {
-            // ???
-        })
+        .map(multiply_element)
         .collect()
 }
 
+fn vec_map_with_closure(input: &[i32]) -> Vec<i32> {
+    // TODO: Here, we also want to multiply each element in the `input` slice
+    // by 2, but with iterator mapping instead of manually pushing into an empty
+    // vector.
+    // See the example in the function `vec_map_example` above.
+    input
+        .iter()
+        .map(|element| element * 2)
+        .collect()
+}
+
+
 fn main() {
-    // You can optionally experiment here.
+  let array = [10, 20, 30, 40];
+
+  let slice_array = &array[0..array.len()];
+  let vec1 = vec_loop(slice_array);
+
+  println!("capacity = {}, len = {}", vec1.capacity(), vec1.len());
+
+  for element in vec1 {
+    println!("{}", element)
+  }
+
+  let vec2 = vec_map(slice_array);
+
+  println!("vec2");
+  for element in vec2 {
+    print!("{} ", element)
+  }
+  println!();
+
+  println!("vec3");
+  let vec3 = vec_map_with_closure(slice_array);
+
+  for element in vec3 {
+    print!("{} ", element)
+  }
+
 }
 
 #[cfg(test)]

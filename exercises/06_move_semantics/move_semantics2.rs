@@ -1,9 +1,9 @@
-fn fill_vec(vec: Vec<i32>) -> Vec<i32> {
-    let mut vec = vec;
+fn fill_vec(vec: &[i32]) -> Vec<i32> {
+    let mut vec_clone = vec.to_vec();
 
-    vec.push(88);
+    vec_clone.push(88);
 
-    vec
+    vec_clone
 }
 
 fn main() {
@@ -20,7 +20,7 @@ mod tests {
     fn move_semantics2() {
         let vec0 = vec![22, 44, 66];
 
-        let vec1 = fill_vec(vec0);
+        let vec1 = fill_vec(&vec0);
 
         assert_eq!(vec0, [22, 44, 66]);
         assert_eq!(vec1, [22, 44, 66, 88]);
